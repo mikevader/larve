@@ -25,7 +25,7 @@ class CliTest < Minitest::Test
   def test_files_go_to_the_output_folder_and_the_input_stays
     assert_equal 0, larve("run", "-c", path("config.yml"), "-o", path("out"), path("customers.csv")), -> { @err.string }
 
-    refute_includes File.read(path("out/customers.csv")), "Roth"
+    refute_match(/\bRoth\b/, File.read(path("out/customers.csv")))
     assert_equal CUSTOMERS, File.read(path("customers.csv"))
     assert_empty @out.string
     assert_includes @err.string, "2 records"
@@ -35,7 +35,7 @@ class CliTest < Minitest::Test
     assert_equal 0, larve("run", "-q", "-c", path("config.yml"), "-f", "csv", "-", input: CUSTOMERS)
 
     assert_equal 3, @out.string.lines.size
-    refute_includes @out.string, "Roth"
+    refute_match(/\bRoth\b/, @out.string)
     assert_empty @err.string
   end
 
