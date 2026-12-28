@@ -1,0 +1,31 @@
+#!/usr/bin/env ruby
+# frozen_string_literal: true
+
+# Rebuilds data/places.csv from swisstopo's official directory of towns and cities.
+#
+#   curl -O https://data.geo.admin.ch/ch.swisstopo-vd.ortschaftenverzeichnis_plz/ortschaftenverzeichnis_plz/ortschaftenverzeichnis_plz_4326.csv.zip
+#   unzip -p ortschaftenverzeichnis_plz_4326.csv.zip '*.csv' > places-source.csv
+#   script/build_places places-source.csv
+#
+# Source: Federal Office of Topography swisstopo.
+
+require "csv"
+
+LANGUAGES = %w[de fr it rm].freeze
+CANTONS = %w[AG AI AR BE BL BS FR GE GL GR JU LU NE NW OW SG SH SO SZ TG TI UR VD VS ZG ZH].freeze
+
+source = ARGV.fetch(0) { abort "usage: script/build_places SOURCE.csv" }
+rows = CSV.read(source, headers: true, col_sep: ";", encoding: "bom|utf-8")
+places = rows.filter_map do |row|
+  city = row["Ortschaftsname"]
+  next if city.match?(/\d/) # "Lausanne 25": a post office, nobody lives there
+  next unless CANTONS.include?(row["Kantonskürzel"]) && LANGUAGES.include?(row["Sprache"])
+
+  # A postcode can reach into a second municipality or canton; its main one is enough.
+  [ row["PLZ4"], city, row["Kantonskürzel"], row["Sprache"], row["Adressenanteil"].to_f ]
+end
+places = places.group_by { |zip, city, *| [ zip, city ] }.map { |_, same| same.max_by(&:last).first(4) }
+
+path = File.expand_path("../data/places.csv", __dir__)
+File.write(path, "zip,city,canton,language\n" + places.sort.map { |place| place.to_csv }.join)
+puts "#{places.size} places"

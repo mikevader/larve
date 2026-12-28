@@ -1,0 +1,22 @@
+name: customers
+description: Example, a list of customers
+columns:
+  Kundennummer: number
+  Anrede: keep
+  Vorname: first_name
+  Nachname: last_name
+  Firma: organization
+  Geburtsdatum: date_of_birth
+  Sprache: keep
+  Strasse: street
+  PLZ: zip
+  Ort: city
+  Kanton: canton
+  Land: country
+  Telefon: phone
+  Mobile: phone
+  E-Mail: email
+  IBAN: iban
+  Kunde seit: date
+  Status: keep
+  Bemerkung: blank

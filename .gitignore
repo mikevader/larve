@@ -1,0 +1,14 @@
+/.bundle/
+/node_modules/
+/pkg/
+/tmp/
+/coverage/
+/out/
+.DS_Store
+.idea/
+*.gem
+
+# Never commit an export, real or anonymized. Test data is made up in test/.
+*.xlsx
+*.csv
+!/data/places.csv

@@ -1,0 +1,34 @@
+name: Bug
+description: Something doesn't work as described
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Never attach or paste a real export, not even an anonymized one.** Rebuild the problem with invented data.
+        If an original value got through, use the private report instead.
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened, and what did you expect?
+    validations: { required: true }
+  - type: textarea
+    id: example
+    attributes:
+      label: Example with invented data
+      description: The config, and a header row with one made-up line.
+      render: text
+    validations: { required: true }
+  - type: input
+    id: version
+    attributes:
+      label: Version
+      description: The output of `larve version`
+    validations: { required: true }
+  - type: checkboxes
+    id: invented
+    attributes:
+      label: Data
+      options:
+        - label: Everything in this issue is invented. Nothing comes from a real export.
+          required: true

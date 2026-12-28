@@ -1,0 +1,12 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": ["local>mikevader/renovate-config"],
+  "packageRules": [
+    {
+      // .ruby-version and the Dockerfile move together.
+      "description": "Ruby in one PR",
+      "matchDepNames": ["ruby", "docker.io/library/ruby"],
+      "groupName": "Ruby"
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+name: Idea
+description: A type, a format or another example config
+labels: [enhancement]
+body:
+  - type: textarea
+    id: need
+    attributes:
+      label: What do you want to do, and what is in the way?
+    validations: { required: true }
+  - type: checkboxes
+    id: invented
+    attributes:
+      label: Data
+      options:
+        - label: Everything in this issue is invented. Nothing comes from a real export.
+          required: true

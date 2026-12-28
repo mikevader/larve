@@ -1,0 +1,28 @@
+# The styling of rubocop-rails-omakase, without its Rails cops.
+AllCops:
+  TargetRubyVersion: 3.3
+  DisabledByDefault: true
+  SuggestExtensions: false
+  NewCops: disable
+
+Style/FrozenStringLiteralComment: { Enabled: true, EnforcedStyle: always }
+Style/StringLiterals: { Enabled: true, EnforcedStyle: double_quotes }
+Style/HashSyntax: { Enabled: true, EnforcedShorthandSyntax: either }
+Style/RedundantReturn: { Enabled: true, AllowMultipleReturnValues: true }
+Style/Semicolon: { Enabled: true, AllowAsExpressionSeparator: true }
+Layout/SpaceInsideArrayLiteralBrackets: { Enabled: true, EnforcedStyle: space, EnforcedStyleForEmptyBrackets: no_space }
+Layout/SpaceInsideHashLiteralBraces: { Enabled: true, EnforcedStyle: space, EnforcedStyleForEmptyBraces: no_space }
+Layout/IndentationConsistency: { Enabled: true }
+Layout/IndentationWidth: { Enabled: true }
+Layout/TrailingWhitespace: { Enabled: true }
+Layout/TrailingEmptyLines: { Enabled: true }
+Layout/EmptyLines: { Enabled: true }
+Layout/EndAlignment: { Enabled: true, EnforcedStyleAlignWith: variable }
+Layout/SpaceAfterComma: { Enabled: true }
+Layout/SpaceAroundOperators: { Enabled: true }
+Lint/UselessAssignment: { Enabled: true }
+Lint/UnusedMethodArgument: { Enabled: true }
+Lint/UnusedBlockArgument: { Enabled: true }
+Lint/ShadowingOuterLocalVariable: { Enabled: true }
+Security/Eval: { Enabled: true }
+Security/YAMLLoad: { Enabled: true }
