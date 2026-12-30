@@ -1,0 +1,24 @@
+# The title of a pull request becomes the commit on main, and semantic-release works out the
+# version from it. A mistyped "fix:" would mean no release, without anybody noticing.
+name: PR title
+
+on:
+  pull_request:
+    types: [opened, edited, reopened, synchronize]
+
+permissions: {}
+
+jobs:
+  title:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Check for a Conventional Commit
+        env:
+          TITLE: ${{ github.event.pull_request.title }}
+        run: |
+          pattern='^(feat|fix|perf|refactor|revert|docs|test|ci|build|style|chore)(\([^()]+\))?!?: [^ ]'
+          if [[ ! "$TITLE" =~ $pattern ]]; then
+            echo "::error::Write the title as a Conventional Commit, such as \"fix: keep leading zeros\". Types: feat, fix, perf, refactor, revert, docs, test, ci, build, style, chore."
+            exit 1
+          fi
