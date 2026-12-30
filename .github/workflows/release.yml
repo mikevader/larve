@@ -2,9 +2,13 @@
 # the GitHub release with its notes; the gem and the image get their version from the tag.
 # Nothing is committed: main takes only signed commits from pull requests.
 #
-# Needed once before the first run: a pending trusted publisher for the gem `larve` on
-# rubygems.org (repository mikevader/larve, workflow release.yml, environment release), and the
-# owner's ID shown there as the variable RUBYGEMS_OWNER_ID of this repository.
+# Needed once before the first run:
+# - a pending trusted publisher for the gem `larve` on rubygems.org (repository mikevader/larve,
+#   workflow release.yml, environment release), and the owner's ID shown there as the variable
+#   RUBYGEMS_OWNER_ID of this repository
+# - the release v0.1.0, made by hand, as semantic-release would begin with 1.0.0:
+#   gh release create v0.1.0 --target main --title v0.1.0 --notes "First release"
+#   The run then finds nothing newer and publishes the gem and the image of that tag.
 name: Release
 
 on:
