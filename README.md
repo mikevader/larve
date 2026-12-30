@@ -1,6 +1,18 @@
+<div align="center">
+
 # larve
 
 **Anonymizes CSV, Excel and JSON exports so that they still look and join like the original.**
+
+[![CI](https://github.com/mikevader/larve/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/mikevader/larve/actions/workflows/ci.yml)
+[![Gem](https://img.shields.io/gem/v/larve)](https://rubygems.org/gems/larve)
+[![Ruby](https://img.shields.io/badge/ruby-%3E%3D%203.3-CC342D)](https://www.ruby-lang.org)
+[![Image](https://img.shields.io/badge/ghcr.io-larve-2496ED?logo=docker&logoColor=white)](https://github.com/mikevader/larve/pkgs/container/larve)
+[![License](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
+
+[Install](#install) · [Use](#use) · [Limits](#what-it-does-not-promise) · [Releases](https://github.com/mikevader/larve/releases) · [Contributing](CONTRIBUTING.md)
+
+</div>
 
 A *Larve* is the mask worn at Swiss Fasnacht: the face is another one, the person underneath
 still moves the same way. `larve` does that to an export. Names, addresses, AHV numbers and
@@ -21,19 +33,22 @@ dates are replaced by invented ones, and whatever belonged together still does.
 
 ## Install
 
-Not released yet. From a checkout, with Ruby 3.3 or newer:
+With Ruby 3.3 or newer:
 
 ```sh
-bundle install
-bundle exec exe/larve help
+gem install larve
+larve help
 ```
 
-or as a container, which needs no network:
+or as a container, which runs without a network:
 
 ```sh
-docker build -t larve .
-docker run --rm --network none --user "$(id -u)" -v "$PWD:/data" larve run -o out customers.xlsx
+docker pull --platform linux/amd64 ghcr.io/mikevader/larve
+docker run --rm --platform linux/amd64 --network none --user "$(id -u)" -v "$PWD:/data" \
+  ghcr.io/mikevader/larve run -o out customers.xlsx
 ```
+
+The image is built for amd64 only; with `--platform` it also runs on Apple silicon.
 
 ## Use
 
