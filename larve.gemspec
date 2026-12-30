@@ -15,12 +15,12 @@ Gem::Specification.new do |spec|
 
   spec.metadata = {
     "source_code_uri" => spec.homepage,
-    "changelog_uri" => "#{spec.homepage}/blob/main/CHANGELOG.md",
+    "changelog_uri" => "#{spec.homepage}/releases",
     "bug_tracker_uri" => "#{spec.homepage}/issues",
     "rubygems_mfa_required" => "true"
   }
 
-  spec.files = Dir["lib/**/*.rb", "data/*", "configs/*.yml", "exe/*", "README.md", "LICENSE", "CHANGELOG.md"]
+  spec.files = Dir["lib/**/*.rb", "data/*", "configs/*.yml", "exe/*", "README.md", "LICENSE"]
   spec.bindir = "exe"
   spec.executables = [ "larve" ]
 
