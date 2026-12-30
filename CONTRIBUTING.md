@@ -26,5 +26,10 @@ valid and is found by its own columns.
 
 - Write a test first where behaviour changes. Test data is invented and stands in the test.
 - Commits follow [Conventional Commits](https://www.conventionalcommits.org/) (`feat:`, `fix:`,
-  `docs:`, `chore:`, `refactor:`, `test:`); the version and `CHANGELOG.md` are made from them.
+  `docs:`, `chore:`, `refactor:`, `test:`), and so does the pull request's title: it becomes the
+  commit on `main`, from which the version and the release notes are made.
+- Every commit has to be signed and shown as "Verified" on GitHub, or the pull request can't be
+  merged. GitHub explains
+  [how to sign commits](https://docs.github.com/en/authentication/managing-commit-signature-verification/signing-commits).
+  Commits already made are signed with `git rebase --force-rebase --gpg-sign origin/main`.
 - `AGENTS.md` lists the rules the code has to keep. They hold for people too.

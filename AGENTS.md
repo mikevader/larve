@@ -33,4 +33,5 @@ bundle exec exe/larve     # the command line
   `#replace`, `#broken?` where a value can be invalid, a row in the README and tests.
 - `LeakCheck` reads the finished bytes again. It doesn't trust the code that made them.
 
-Conventional commits. `CHANGELOG.md` and `lib/larve/version.rb` belong to semantic-release.
+Conventional commits, signed, through a pull request. The release workflow sets the version from
+its tag: leave `lib/larve/version.rb` at 0.0.0.
