@@ -43,12 +43,10 @@ larve help
 or as a container, which runs without a network:
 
 ```sh
-docker pull --platform linux/amd64 ghcr.io/mikevader/larve
-docker run --rm --platform linux/amd64 --network none --user "$(id -u)" -v "$PWD:/data" \
+docker pull ghcr.io/mikevader/larve
+docker run --rm --network none --user "$(id -u)" -v "$PWD:/data" \
   ghcr.io/mikevader/larve run -o out customers.xlsx
 ```
-
-The image is built for amd64 only; with `--platform` it also runs on Apple silicon.
 
 ## Use
 
